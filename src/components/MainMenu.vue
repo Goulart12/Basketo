@@ -1,48 +1,42 @@
 <script setup lang="ts">
+import {
+  ArrowUpRight,
+  ChartNoAxesCombined,
+  Shirt,
+  UserRound,
+} from '@lucide/vue'
 
-const props = defineProps({
-    icon: String,
-    title: String
-})
+const props = defineProps<{
+  icon: 'players' | 'teams' | 'numbers'
+  title: string
+  description: string
+  active: boolean
+}>()
+
+const icons = { players: UserRound, teams: Shirt, numbers: ChartNoAxesCombined }
+const emit = defineEmits<{ (event: 'select'): void }>()
 </script>
 
 <template>
-    <div class="card-menu">
-        <img :src="`src/assets/${icon}`" />
-        <h1>{{ title }}</h1>
-    </div>
+  <button
+    type="button"
+    class="bk-tile"
+    :aria-expanded="active"
+    aria-controls="basketo-section"
+    @click="emit('select')"
+  >
+    <span class="bk-icon-area">
+      <span class="bk-icon">
+        <component
+          :is="icons[props.icon]"
+          :size="42"
+          :stroke-width="1.65"
+          aria-hidden="true"
+        />
+      </span>
+    </span>
+    <span class="bk-tile-title">{{ title }}</span>
+    <span class="bk-tile-description">{{ description }}</span>
+    <span class="bk-arrow"><ArrowUpRight :size="18" aria-hidden="true" /></span>
+  </button>
 </template>
-
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Lacquer&display=swap');
-
-.card-menu {
-    width: 6.25rem;
-    height: 8.625rem;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    cursor: pointer;
-    margin-left: 1.563rem;
-    margin-right: 1.563rem;
-}
-
-.card-menu img {
-    width: 6.25rem;
-    height: 6.25rem;
-}
-
-.card-menu h1 {
-    font-family: 'Lacquer', cursive;
-    font-style: normal;
-    font-weight: 400;
-    font-size: 20px;
-    line-height: 24px;
-    text-align: center;
-
-    color: #000505;
-}
-</style>

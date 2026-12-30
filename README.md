@@ -1,16 +1,36 @@
-# Vue 3 + TypeScript + Vite
+# Basketo
 
-This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+Frontend Vue 3 + TypeScript + Vite para explorar times, jogadores e estatísticas da NBA.
 
-## Recommended IDE Setup
+## Desenvolvimento
 
-- [VS Code](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar)
+Requisitos: Node.js 18+ e npm.
 
-## Type Support For `.vue` Imports in TS
+```bash
+npm ci
+npm run dev
+```
 
-Since TypeScript cannot handle type information for `.vue` imports, they are shimmed to be a generic Vue component type by default. In most cases this is fine if you don't really care about component prop types outside of templates. However, if you wish to get actual prop types in `.vue` imports (for example to get props validation when using manual `h(...)` calls), you can enable Volar's Take Over mode by following these steps:
+```bash
+npm test
+npm run build
+npm run preview
+```
 
-1. Run `Extensions: Show Built-in Extensions` from VS Code's command palette, look for `TypeScript and JavaScript Language Features`, then right click and select `Disable (Workspace)`. By default, Take Over mode will enable itself if the default TypeScript extension is disabled.
-2. Reload the VS Code window by running `Developer: Reload Window` from the command palette.
+## Interface
 
-You can learn more about Take Over mode [here](https://github.com/johnsoncodehk/volar/discussions/471).
+- Tema escuro, com cores padrão laranja (`#F9A03F`) e dourado (`#FFD5A4`).
+- Logo de bola de basquete sem moldura no cabeçalho; SVG do futuro ícone de aplicativo reservado em `src/assets/basketo-app-icon.svg`.
+- Menus Jogadores, Times e Números com ícones Lucide e layout responsivo.
+- Seleção de tema das 30 franquias, agrupadas por conferência. A seleção é persistida localmente e pode retornar ao tema Basketo.
+- Paletas no arquivo `src/data/teamThemes.ts`, inspiradas nas cores das franquias e adaptadas à legibilidade do modo escuro. Não são códigos certificados por manuais de marca.
+- Lista de franquias: [NBA — About the NBA](https://www.nba.com/news/about).
+- Integração com a Basketo-API ainda não implementada. As seções Jogadores e Números indicam esse estado; a seção Times permite selecionar os temas.
+
+## Organização
+
+- `src/components/`: cabeçalho, menus e marca.
+- `src/data/teamThemes.ts`: catálogo de temas independente da API.
+- `src/composables/useTeamTheme.ts`: estado e persistência.
+- `src/styles/main-page.css`: identidade visual e responsividade.
+- `tests/`: integridade do catálogo, fallback e contraste de texto.

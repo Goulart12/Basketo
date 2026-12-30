@@ -1,31 +1,37 @@
 <script setup lang="ts">
-// import HelloWorld from './components/HelloWorld.vue';
-import MainPage from './components/MainPage.vue';
-
+import MainPage from './components/MainPage.vue'
 </script>
 
 <template>
-  <!-- <img alt="Vue logo" src="./assets/logo.png" />
-  <HelloWorld msg="Hello Vue 3 + TypeScript + Vite" /> -->
-  <div id="app">
-    <MainPage></MainPage>
-  </div>
+  <MainPage />
 </template>
 
 <style>
-* {
-  padding: 0px;
-  margin: 0px;
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
-
+html,
+body,
 #app {
-  font-family: Avenir, Helvetica, Arial, sans-serif;
+  margin: 0;
+  min-height: 100%;
+}
+body {
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  width: 100vw;
-  height: 100vh;
-  background: #F9A03F;
+  background: #161619;
+  color: #faf9f7;
+}
+button,
+select {
+  font: inherit;
 }
 </style>
