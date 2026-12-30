@@ -1,36 +1,40 @@
-import { computed, ref, watch } from 'vue'
-import { findTheme } from '../data/teamThemes'
+import { computed, ref } from 'vue'
+import { DEFAULT_THEME, findTheme, TEAMS } from '../data/teamThemes'
 
+// Mantém a preferência das versões anteriores.
 const STORAGE_KEY = 'basketo.selectedTeam'
 
-function readSelection(): string {
+function readSelection(): string | null {
   try {
-    return findTheme(window.localStorage.getItem(STORAGE_KEY)).id
+    const saved = window.localStorage.getItem(STORAGE_KEY)
+    return saved === DEFAULT_THEME.id || TEAMS.some((team) => team.id === saved)
+      ? saved
+      : null
   } catch {
-    return findTheme(null).id
+    return null
   }
 }
 
 export function useTeamTheme() {
-  const selectedId = ref(readSelection())
+  const initial = readSelection()
+  const selectedId = ref(initial ?? DEFAULT_THEME.id)
+  const needsOnboarding = ref(initial === null)
   const theme = computed(() => findTheme(selectedId.value))
 
   function selectTheme(id: string) {
     selectedId.value = findTheme(id).id
-  }
-
-  watch(selectedId, (id) => {
+    needsOnboarding.value = false
     try {
-      window.localStorage.setItem(STORAGE_KEY, findTheme(id).id)
+      window.localStorage.setItem(STORAGE_KEY, selectedId.value)
     } catch {
-      // O tema continua funcionando quando o armazenamento está indisponível.
+      // A preferência permanece válida durante a sessão.
     }
-  })
+  }
 
   const themeStyle = computed(() => ({
     '--team': theme.value.primary,
     '--accent': theme.value.accent,
   }))
 
-  return { theme, selectedId, selectTheme, themeStyle }
+  return { theme, selectedId, selectTheme, themeStyle, needsOnboarding }
 }

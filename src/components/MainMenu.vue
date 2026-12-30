@@ -6,12 +6,12 @@ import {
   UserRound,
 } from '@lucide/vue'
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   icon: 'players' | 'teams' | 'numbers'
   title: string
   description: string
-  active: boolean
-}>()
+  active?: boolean
+}>(), { active: undefined })
 
 const icons = { players: UserRound, teams: Shirt, numbers: ChartNoAxesCombined }
 const emit = defineEmits<{ (event: 'select'): void }>()
@@ -22,7 +22,7 @@ const emit = defineEmits<{ (event: 'select'): void }>()
     type="button"
     class="bk-tile"
     :aria-expanded="active"
-    aria-controls="basketo-section"
+    :aria-controls="active === undefined ? undefined : 'basketo-section'"
     @click="emit('select')"
   >
     <span class="bk-icon-area">
